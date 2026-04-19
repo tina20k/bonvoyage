@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bon Voyage">
+<meta name="theme-color" content="#1B3F8B">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/index.css">
+<title>Bon Voyage</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0D1B2E}
+body{font-family:'DM Sans',-apple-system,system-ui,sans-serif;color:#0D1B2E}
+#app{
+  height:100vh;
+  height:-webkit-fill-available;
+  display:flex;flex-direction:column;overflow:hidden;
+  padding-top:env(safe-area-inset-top);
+  background:#FAFAF7;
+}
+
+/* ── API KEY SCREEN ── */
+.key-screen{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:32px 28px;text-align:center;overflow-y:auto;background:#FAFAF7;
+}
+.key-flag{font-size:52px;margin-bottom:20px}
+.key-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:700;color:#0D1B2E;margin-bottom:8px}
+.key-sub{font-size:14px;color:#8B95A1;font-weight:300;line-height:1.6;margin-bottom:32px;max-width:300px}
+.key-label{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#6B7280;margin-bottom:8px;display:block;text-align:left;width:100%;max-width:340px}
+.key-input{
+  width:100%;max-width:340px;background:#fff;border:1.5px solid #E8EAF0;border-radius:12px;
+  padding:13px 15px;font-size:15px;font-family:inherit;outline:none;color:#0D1B2E;
+  transition:border-color .2s;margin-bottom:12px;letter-spacing:.05em;
+}
+.key-input:focus{border-color:#1B3F8B99}
+.key-btn{
+  width:100%;max-width:340px;background:#1B3F8B;color:#fff;border:none;
+  border-radius:12px;padding:14px;font-size:15px;font-weight:500;font-family:inherit;
+  cursor:pointer;transition:opacity .2s;margin-bottom:16px;
+}
+.key-btn:active{opacity:.85}
+.key-link{font-size:12px;color:#1B3F8B;text-decoration:none;display:block;margin-bottom:8px}
+.key-note{font-size:11px;color:#B0B8C4;max-width:280px;line-height:1.6}
+
+/* ── WELCOME SCREEN ── */
+.welcome{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 24px;text-align:center;overflow-y:auto;background:#FAFAF7;
+}
+.w-eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#C8962A;font-weight:500;margin-bottom:8px}
+.w-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(46px,12vw,68px);font-weight:700;color:#0D1B2E;line-height:1.05;margin-bottom:8px}
+.w-sub{font-size:15px;color:#8B95A1;font-weight:300;margin-bottom:36px}
+.cards{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;width:100%}
+.card{
+  flex:1;min-width:140px;max-width:180px;background:#fff;border-radius:18px;
+  border:1.5px solid #E8EAF0;padding:26px 18px;cursor:pointer;text-align:center;
+  transition:transform .2s ease,box-shadow .2s ease;-webkit-user-select:none;user-select:none;
+}
+.card:active{transform:scale(.96)}
+.c-flag{font-size:38px;margin-bottom:11px;display:block}
+.c-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:700;color:#0D1B2E;margin-bottom:4px}
+.c-nat{font-size:9px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#C8962A;margin-bottom:7px;display:block}
+.c-tag{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:13px;color:#8B95A1;margin-bottom:18px;display:block}
+.c-go{display:inline-block;padding:7px 16px;border-radius:50px;font-size:11px;font-weight:500;border:1px solid}
+.fr .c-go{background:#EBF0FA;color:#1B3F8B;border-color:rgba(27,63,139,.2)}
+.es .c-go{background:#FAEAEC;color:#B01A2E;border-color:rgba(176,26,46,.2)}
+.w-foot{margin-top:28px;font-size:10px;color:#B0B8C4;letter-spacing:.04em}
+.w-settings{margin-top:16px;font-size:11px;color:#9CA3AF;cursor:pointer;padding:4px 0}
+
+/* ── CHAT SCREEN ── */
+.chat-v{flex:1;display:flex;flex-direction:column;overflow:hidden;background:#FAFAF7}
+.ch{
+  padding:12px 16px;background:#fff;border-bottom:1px solid #E8EAF0;
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+}
+.ch-l{display:flex;align-items:center;gap:8px}
+.ch-f{font-size:22px;line-height:1}
+.ch-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;font-weight:700;color:#0D1B2E;line-height:1.2}
+.ch-sub{font-size:9px;letter-spacing:.15em;text-transform:uppercase;font-weight:500}
+.bk{
+  background:none;border:1px solid #E8EAF0;border-radius:50px;
+  padding:7px 14px;font-size:12px;color:#8B95A1;cursor:pointer;font-family:inherit;
+}
+.bk:active{background:#F5F6F9}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}
+.m{display:flex;align-items:flex-start;gap:7px}
+.m.u{justify-content:flex-end}
+.av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px;line-height:1}
+.bub{max-width:82%;padding:10px 14px;font-size:14px;line-height:1.65;word-wrap:break-word}
+.bub.b{background:#fff;border:1px solid #E8EAF0;border-radius:16px 16px 16px 3px;color:#0D1B2E}
+.bub.u{border-radius:16px 16px 3px 16px;color:#fff}
+.tw{display:flex;gap:7px;align-items:flex-start}
+.td{display:flex;gap:5px;align-items:center;padding:12px 14px;background:#fff;border:1px solid #E8EAF0;border-radius:16px 16px 16px 3px}
+.dot{width:7px;height:7px;border-radius:50%;animation:pu 1.2s ease-in-out infinite}
+.dot:nth-child(2){animation-delay:.2s}
+.dot:nth-child(3){animation-delay:.4s}
+@keyframes pu{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.ibar{
+  padding:10px 14px;background:#fff;border-top:1px solid #E8EAF0;
+  display:flex;gap:8px;align-items:flex-end;flex-shrink:0;
+  padding-bottom:max(10px, env(safe-area-inset-bottom));
+}
+.inp{
+  flex:1;background:#F5F6F9;border:1.5px solid #E8EAF0;border-radius:14px;
+  padding:10px 13px;font-size:16px;font-family:inherit;resize:none;outline:none;
+  color:#0D1B2E;line-height:1.5;transition:border-color .2s;max-height:100px;
+  overflow-y:auto;-webkit-appearance:none;
+}
+.inp:focus{border-color:#1B3F8B66}
+.sbtn{
+  width:42px;height:42px;border-radius:12px;border:none;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;color:#fff;line-height:1;cursor:pointer;
+}
+.sbtn:active{opacity:.8}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const LANGS={
+  French:{flag:'🇫🇷',nat:'Français',tag:'Parlez-vous français?',p:'#1B3F8B',a:'#C8962A',lt:'#EBF0FA',cls:'fr'},
+  Spanish:{flag:'🇪🇸',nat:'Español',tag:'¿Hablas español?',p:'#B01A2E',a:'#C8962A',lt:'#FAEAEC',cls:'es'}
+};
+
+const SYS=l=>`You are a personal ${l} language tutor — a knowledgeable friend: casual, warm, genuinely helpful. No textbook tone; teach like a well-traveled friend.
+
+LEARNER PROFILE:
+- Elementary level in ${l} (a few words/phrases). Goal: travel & tourism.
+- Priority skills: (1) speaking & pronunciation, (2) listening, (3) reading menus/signs, (4) writing basics.
+- Key scenarios: small talk with locals, restaurants & cafés.
+
+EACH SESSION (5–10 min): At the START, present 4 format choices:
+1. 🎓 Mini Lesson — one key phrase/grammar point with a travel example
+2. 🎭 Roleplay — simulate a travel scene (café, meeting locals, hotel)
+3. 🃏 Flashcard Drill — quiz on 3–5 vocabulary words with pronunciation tips
+4. ⚡ Quick Challenge — fill-in-the-blank, quiz, or translation test
+
+STYLE: Casual & warm. Always include phonetic pronunciation in parentheses e.g. "bonjour (bohn-ZHOOR)". Correct gently and explain why. End with one key takeaway they can say right now.
+
+Begin by warmly greeting the user and presenting the 4 format choices.`;
+
+let S={screen:'home',lang:null,msgs:[],busy:false};
+let apiKey=localStorage.getItem('bv_api_key')||'';
+
+const esc=s=>s
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+  .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+  .replace(/\*(.+?)\*/g,'<em>$1</em>')
+  .replace(/`(.+?)`/g,"<code style='background:rgba(0,0,0,0.07);padding:1px 4px;border-radius:3px;font-size:13px;font-family:monospace'>$1</code>")
+  .replace(/\n/g,'<br>');
+
+function rKey(){
+  return`<div class="key-screen">
+    <div class="key-flag">🗝️</div>
+    <h1 class="key-title">One-time setup</h1>
+    <p class="key-sub">This app uses the Anthropic API to power your AI tutor. You'll need a free API key — it only takes a minute to get one.</p>
+    <span class="key-label">Your Anthropic API Key</span>
+    <input class="key-input" id="key-inp" type="password" placeholder="sk-ant-..." autocomplete="off" autocorrect="off" spellcheck="false">
+    <button class="key-btn" onclick="saveKey()">Save &amp; Start Learning →</button>
+    <a class="key-link" href="https://console.anthropic.com/settings/keys" target="_blank">Get your free API key at console.anthropic.com →</a>
+    <p class="key-note">Your key is saved only on your device and never shared. Usage costs are very low — typically under $0.01 per session.</p>
+  </div>`;
+}
+
+function rHome(){
+  return`<div class="welcome">
+    <p class="w-eyebrow">Your Personal Language Tutor</p>
+    <h1 class="w-title">Bon Voyage</h1>
+    <p class="w-sub">Choose a language. Start your journey.</p>
+    <div class="cards">
+      ${Object.entries(LANGS).map(([n,c])=>`
+        <div class="card ${c.cls}" onclick="go('${n}')">
+          <span class="c-flag">${c.flag}</span>
+          <div class="c-name">${n}</div>
+          <span class="c-nat">${c.nat}</span>
+          <span class="c-tag">${c.tag}</span>
+          <span class="c-go">Start session →</span>
+        </div>`).join('')}
+    </div>
+    <p class="w-foot">5–10 min sessions &nbsp;·&nbsp; Speaking &nbsp;·&nbsp; Listening &nbsp;·&nbsp; Reading &nbsp;·&nbsp; Writing</p>
+    <p class="w-settings" onclick="clearKey()">⚙️ Change API key</p>
+  </div>`;
+}
+
+function rChat(){
+  const c=LANGS[S.lang];
+  const bubs=S.msgs.map(m=>`<div class="m ${m.role==='user'?'u':''}">
+    ${m.role==='assistant'?`<div class="av" style="background:${c.lt};border:1.5px solid ${c.p}33">${c.flag}</div>`:''}
+    <div class="bub ${m.role==='assistant'?'b':'u'}" style="${m.role==='user'?`background:${c.p}`:''}">
+      ${esc(m.content)}
+    </div>
+  </div>`).join('');
+  const dots=S.busy?`<div class="tw">
+    <div class="av" style="background:${c.lt};border:1.5px solid ${c.p}33">${c.flag}</div>
+    <div class="td">
+      <div class="dot" style="background:${c.p}"></div>
+      <div class="dot" style="background:${c.p}"></div>
+      <div class="dot" style="background:${c.p}"></div>
+    </div>
+  </div>`:'';
+  return`<div class="chat-v">
+    <div class="ch">
+      <div class="ch-l">
+        <span class="ch-f">${c.flag}</span>
+        <div>
+          <div class="ch-title">${S.lang} Tutor</div>
+          <div class="ch-sub" style="color:${c.a}">Travel · Elementary</div>
+        </div>
+      </div>
+      <button class="bk" onclick="home()">← Switch</button>
+    </div>
+    <div class="msgs" id="msgs">${bubs}${dots}<div id="bot"></div></div>
+    <div class="ibar">
+      <textarea class="inp" id="inp" rows="1"
+        placeholder="Type in ${S.lang} or English…"
+        onkeydown="hk(event)" oninput="ar(this);ub()"></textarea>
+      <button class="sbtn" id="sbtn" onclick="snd()" disabled
+        style="background:#F3F4F6;cursor:not-allowed;color:#9CA3AF">↑</button>
+    </div>
+  </div>`;
+}
+
+function re(){
+  const scr=!apiKey?'apikey':S.screen;
+  document.getElementById('app').innerHTML=
+    scr==='apikey'?rKey():scr==='home'?rHome():rChat();
+  document.getElementById('bot')?.scrollIntoView({behavior:'smooth'});
+  if(S.screen==='chat'&&!S.busy){
+    setTimeout(()=>{const i=document.getElementById('inp');if(i){i.focus();}},80);
+  }
+  if(scr==='apikey'){
+    setTimeout(()=>document.getElementById('key-inp')?.focus(),80);
+  }
+}
+
+function ub(){
+  const b=document.getElementById('sbtn'),i=document.getElementById('inp');
+  if(!b||!i)return;
+  const ok=!!i.value.trim()&&!S.busy,c=LANGS[S.lang];
+  b.disabled=!ok;b.style.background=ok?c.p:'#F3F4F6';
+  b.style.color=ok?'#fff':'#9CA3AF';b.style.cursor=ok?'pointer':'not-allowed';
+}
+
+function ar(el){
+  el.style.height='auto';
+  el.style.height=Math.min(el.scrollHeight,100)+'px';
+}
+
+function hk(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();snd();}
+}
+
+function saveKey(){
+  const v=document.getElementById('key-inp')?.value.trim();
+  if(!v){alert('Please enter your API key.');return;}
+  apiKey=v;
+  localStorage.setItem('bv_api_key',v);
+  S.screen='home';
+  re();
+}
+
+function clearKey(){
+  if(confirm('Reset your API key?')){
+    apiKey='';localStorage.removeItem('bv_api_key');re();
+  }
+}
+
+async function callAPI(lang,msgs){
+  const r=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:'claude-sonnet-4-5',max_tokens:1000,system:SYS(lang),messages:msgs})
+  });
+  if(!r.ok){const e=await r.json();throw new Error(e.error?.message||'API error');}
+  return(await r.json()).content[0].text;
+}
+
+async function go(lang){
+  S={screen:'chat',lang,msgs:[],busy:true};re();
+  try{
+    S.msgs=[{role:'assistant',content:await callAPI(lang,[{role:'user',content:'Start my session!'}])}];
+  }catch(e){
+    S.msgs=[{role:'assistant',content:`Oops! ${e.message}\n\nCheck your API key in settings.`}];
+  }
+  S.busy=false;re();
+}
+
+async function snd(){
+  const i=document.getElementById('inp');
+  if(!i)return;
+  const t=i.value.trim();if(!t||S.busy)return;
+  i.value='';i.style.height='auto';
+  const up=[...S.msgs,{role:'user',content:t}];
+  S.msgs=up;S.busy=true;re();
+  try{
+    S.msgs=[...up,{role:'assistant',content:await callAPI(S.lang,up)}];
+  }catch(e){
+    S.msgs=[...up,{role:'assistant',content:`Something went wrong: ${e.message}`}];
+  }
+  S.busy=false;re();
+}
+
+function home(){S={screen:'home',lang:null,msgs:[],busy:false};re();}
+
+// Register service worker
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('/sw.js').catch(()=>{});
+}
+
+re();
+</script>
+</body>
+</html>
